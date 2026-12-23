@@ -1,0 +1,35 @@
+{
+  "name": "ai-routing-decision-board",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:ui": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "data:generate": "node scripts/generate-golden-set.mjs",
+    "eval:real": "tsx scripts/run-real-eval.ts",
+    "check:release": "tsx scripts/check-release.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.31",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^29.1.1",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
