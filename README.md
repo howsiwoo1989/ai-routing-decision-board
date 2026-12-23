@@ -1,6 +1,7 @@
 # AI Routing Decision Board
 
-[Live Demo](https://ai-routing-decision-board.vercel.app) · [GitHub](https://github.com/howsiwoo1989/ai-routing-decision-board) · [PRD](docs/PRD.md) · [Routing Policy](docs/ROUTING_POLICY.md) · [Decisions](docs/DECISIONS.md) · [Real Eval](docs/REAL_EVAL.md)
+[Live Demo](https://ai-routing-decision-board.vercel.app) · [Governance Sandbox](https://ai-routing-decision-board.vercel.app/governance) · [GitHub](https://github.com/howsiwoo1989/ai-routing-decision-board) · [PRD](docs/PRD.md) · [Routing Policy](docs/ROUTING_POLICY.md) · [Decisions](docs/DECISIONS.md) · [Real Eval](docs/REAL_EVAL.md) · [Governance Spec](docs/GOVERNANCE_SPEC.md)
+
 ![AI Routing Decision Board 실측 화면](docs/images/routing-board-real.png)
 
 **모든 AI 요청에 가장 비싼 모델을 써야 할까요?**
@@ -13,6 +14,7 @@ AI/AX PM과 팀 리더가 **비용·응답 지연·정확도·실패의 심각�
 - **작은 비용으로 가설 검증**: `gpt-4o-mini` / `gpt-4o`, 40건 × 2개 모델 **80/80회 완료**. 실제 반환 토큰에 예시 단가를 적용한 평가 수집 비용은 **약 $0.057**입니다. 청구서 금액이나 공식 가격표를 뜻하지 않습니다.
 - **실패를 드러내는 평가**: 비용·평균/P95 지연·규칙 채점 정확도·분류 오류/근거 누락/환각/거절 실패를 함께 보고, 40건 상세에서 기대 행동과 실제 응답을 확인합니다.
 - **방문자 API 호출 0회**: 공개 앱은 미리 저장한 정적 JSON만 표시합니다. 월 요청량·단가·환율을 바꿔도 브라우저의 순수 TypeScript 계산만 실행합니다.
+- **거버넌스·HITL 샌드박스 `/governance`**: 합성 요청 → PII 마스킹 → 정책 라우팅 → 출처 검증·사람 승인 → 마스킹 감사 로그의 5단계를 체험합니다. 원문을 저장하지 않고 실제 메시지도 발송하지 않습니다. [정책·역할·한계](docs/GOVERNANCE_SPEC.md)를 함께 확인하세요.
 
 ## 실측에서 발견한 3가지 PM 인사이트
 

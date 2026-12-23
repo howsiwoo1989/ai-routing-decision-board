@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState, type CSSProperties } from "react";
+import ConsoleNavigation from "./console-navigation";
 import raw from "../data/golden-set.json";
 import { DEFAULT_ASSUMPTIONS, type Assumptions } from "../data/assumptions";
 import {
@@ -943,6 +944,7 @@ export default function DecisionBoard({
               OFFLINE EVALUATION <span className="version">v1.0</span>
             </span>
           </div>
+          <ConsoleNavigation active="/" />
           <div className="hero">
             <div>
               <p className="hero-eyebrow">FINOPS / EVAL CONSOLE</p>
@@ -959,6 +961,9 @@ export default function DecisionBoard({
               <span className="demo-label">
                 PM 의사결정 시뮬레이션 · 기술 PoC/데모
               </span>
+              <a className="hero-governance-cta" href="/governance">
+                거버넌스·HITL 5단계 직접 체험 →
+              </a>
             </div>
             <div className="hero-stats">
               <div>

@@ -1,5 +1,102 @@
 @import "tailwindcss";
 
+.console-tabs {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 6px;
+  padding: 6px;
+  margin-top: 18px;
+  background: #091321;
+  border: 1px solid #465973;
+  border-radius: 12px;
+}
+.console-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 16px;
+  background: #203047;
+  color: #edf4fc;
+  font-size: 13px;
+  border: 1px solid #405571;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.console-tabs a[aria-current="page"] {
+  background: #d5f7ee;
+  color: #103f39;
+  border-color: #77dfc8;
+}
+.console-tabs a:hover:not([aria-current="page"]) {
+  background: #314963;
+  border-color: #9eb8d6;
+  color: white;
+}
+.console-tabs a:focus-visible {
+  outline: 3px solid #8df3dd;
+  outline-offset: 2px;
+}
+.console-tab-number {
+  font: 13px var(--mono);
+  opacity: 0.8;
+}
+.console-tab-label {
+  white-space: nowrap;
+}
+.console-tab-badge {
+  padding: 2px 7px;
+  background: #115e59;
+  border: 1px solid #4bbfa6;
+  border-radius: 999px;
+  color: #e1fff4;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.hero-governance-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 10px 15px;
+  background: #1c3445;
+  color: #b5f5e6;
+  border: 1px solid #477f80;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.hero-governance-cta:hover {
+  background: #284b5c;
+  border-color: #7ce8d0;
+}
+.hero-governance-cta:focus-visible {
+  outline: 3px solid #8df3dd;
+  outline-offset: 4px;
+}
+@media (max-width: 540px) {
+  .console-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+  .console-tabs a {
+    justify-content: flex-start;
+    padding-inline: 12px;
+  }
+  .console-tab-badge {
+    margin-left: auto;
+  }
+  .hero-governance-cta {
+    padding-inline: 12px;
+  }
+}
+
 .dataset-switcher {
   margin-bottom: 28px;
   padding: 18px;

@@ -38,6 +38,7 @@ function audit() {
     privateCompanyMarkers: 0,
   };
   const normalReferences = {
+    syntheticContactSamples: 0,
     credentialVariable: 0,
     shortPrefixIncludingCssAndDetectionRules: 0,
     publicTechnologyNames: 0,
@@ -45,6 +46,15 @@ function audit() {
   const affected: string[] = [];
   for (const path of paths) {
     const text = readFileSync(path, "utf8");
+    const emails =
+      text.match(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g) ?? [];
+    const phones = text.match(/\b01[016789][- ]\d{3,4}[- ]\d{4}\b/g) ?? [];
+    const exampleEmail = (value: string) =>
+      /@example\.(?:com|org|net|test)$/i.test(value);
+    const examplePhone = (value: string) =>
+      value.replace(/\D/g, "") === "01000000000";
+    normalReferences.syntheticContactSamples +=
+      emails.filter(exampleEmail).length + phones.filter(examplePhone).length;
     const checks = {
       actualLocalSecrets: knownSecrets.filter((secret) => text.includes(secret))
         .length,
@@ -57,12 +67,9 @@ function audit() {
         text.match(/\b[A-Za-z]:[\\/]|\/(?:Users|home)\/[A-Za-z0-9._-]+\//g) ??
         []
       ).length,
-      personalEmails: (
-        text.match(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g) ?? []
-      ).length,
-      personalPhoneNumbers: (
-        text.match(/\b01[016789][- ]\d{3,4}[- ]\d{4}\b/g) ?? []
-      ).length,
+      personalEmails: emails.filter((value) => !exampleEmail(value)).length,
+      personalPhoneNumbers: phones.filter((value) => !examplePhone(value))
+        .length,
       privateCompanyMarkers: (
         text.match(/(?:㈜|주식회사|유한회사)\s*[가-힣A-Za-z0-9]+/g) ?? []
       ).length,

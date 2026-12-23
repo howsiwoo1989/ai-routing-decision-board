@@ -18,14 +18,13 @@ createServer(async (request, response) => {
     const pathname = decodeURIComponent(
       new URL(request.url ?? "/", "http://localhost").pathname,
     );
-    const file = resolve(
-      root,
-      `.${pathname === "/" ? "/index.html" : pathname}`,
-    );
+    let file = resolve(root, `.${pathname === "/" ? "/index.html" : pathname}`);
     if (!file.startsWith(root + sep)) {
       response.writeHead(403).end();
       return;
     }
+    // Match static-host clean URLs for App Router export pages and route payloads.
+    if (!extname(file)) file += ".html";
     const data = await readFile(file);
     response.writeHead(200, {
       "Content-Type": types[extname(file)] ?? "application/octet-stream",
