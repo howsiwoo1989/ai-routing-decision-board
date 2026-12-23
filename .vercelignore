@@ -1,0 +1,10 @@
+.env*
+.git/
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+src/data/real-eval-v1.partial.json
