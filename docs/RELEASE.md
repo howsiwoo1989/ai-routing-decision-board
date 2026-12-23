@@ -1,6 +1,12 @@
 # 첫 공개 준비 기록
 
-기존 로컬 실측 파일을 검증해 공개 자료를 정리했다. 이 공개 준비 과정에서는 유료 API를 다시 호출하지 않았다. 원격 저장소 연결·push·배포는 별도 후속 단계다. Live Demo 링크는 README에 배포 후 채울 자리만 남겼다.
+기존 로컬 실측 파일을 검증해 공개 자료를 정리했다. 이 공개 준비·배포 과정에서는 유료 API를 다시 호출하지 않았다. 이후 사용자 요청으로 GitHub Public 공개와 Vercel 프로덕션 배포를 진행했다.
+
+- 공개 저장소: [GitHub](https://github.com/howsiwoo1989/ai-routing-decision-board)
+- 프로덕션: [Live Demo](https://ai-routing-decision-board.vercel.app)
+- GitHub main과 Vercel 프로젝트를 연결했다. 공개 앱은 정적 export이며 Vercel 프로젝트에 API 키/환경변수를 등록하지 않았다.
+- `.vercelignore`로 로컬 환경 파일·Git 메타데이터·의존성·빌드/테스트 산출물을 업로드에서 제외했다. Git 제외 규칙에도 `.vercel/`을 추가했다.
+- 실제 프로덕션 주소에서 비로그인 HTTP 200, 1440px/390px 합성↔실측 전환·재계산·상세 확인, 브라우저 오류/외부 요청 0회, 가로 넘침 없음을 검증했다. 로컬 환경 파일·Git 설정·로컬 평가 스크립트 경로는 모두 HTTP 404다.
 
 ## 데이터와 주장 검증
 
