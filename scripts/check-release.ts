@@ -5,6 +5,7 @@ import { parseEnv } from "node:util";
 import { validateRealEval, applyManualReviews } from "../src/lib/real-eval";
 import { calculateRouting } from "../src/lib/routing-calc";
 import { DEFAULT_ASSUMPTIONS } from "../src/data/assumptions";
+import { releaseText } from "./release-text";
 
 function audit() {
   const paths = [
@@ -45,7 +46,9 @@ function audit() {
   };
   const affected: string[] = [];
   for (const path of paths) {
-    const text = readFileSync(path, "utf8");
+    const bytes = readFileSync(path);
+    const raw = bytes.toString("utf8");
+    const text = releaseText(path, bytes);
     const emails =
       text.match(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g) ?? [];
     const phones = text.match(/\b01[016789][- ]\d{3,4}[- ]\d{4}\b/g) ?? [];
@@ -56,8 +59,9 @@ function audit() {
     normalReferences.syntheticContactSamples +=
       emails.filter(exampleEmail).length + phones.filter(examplePhone).length;
     const checks = {
-      actualLocalSecrets: knownSecrets.filter((secret) => text.includes(secret))
-        .length,
+      actualLocalSecrets: knownSecrets.filter(
+        (secret) => raw.includes(secret) || text.includes(secret),
+      ).length,
       credentialPatterns: (
         text.match(
           /\b(?:sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[A-Z0-9]{16})\b/g,
