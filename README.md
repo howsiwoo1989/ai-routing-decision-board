@@ -1,6 +1,7 @@
 # AI Routing Decision Board
 
 [Live Demo](https://ai-routing-decision-board.vercel.app) · [GitHub](https://github.com/howsiwoo1989/ai-routing-decision-board) · [PRD](docs/PRD.md) · [Routing Policy](docs/ROUTING_POLICY.md) · [Decisions](docs/DECISIONS.md) · [Real Eval](docs/REAL_EVAL.md)
+![AI Routing Decision Board 실측 화면](docs/images/routing-board-real.png)
 
 **모든 AI 요청에 가장 비싼 모델을 써야 할까요?**
 
