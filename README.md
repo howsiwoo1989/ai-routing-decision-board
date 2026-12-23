@@ -16,6 +16,9 @@ AI/AX PM과 팀 리더가 **비용·응답 지연·정확도·실패의 심각�
 - **방문자 API 호출 0회**: 공개 앱은 미리 저장한 정적 JSON만 표시합니다. 월 요청량·단가·환율을 바꿔도 브라우저의 순수 TypeScript 계산만 실행합니다.
 - **거버넌스·HITL 샌드박스 `/governance`**: 합성 요청 → PII 마스킹 → 정책 라우팅 → 출처 검증·사람 승인 → 마스킹 감사 로그의 5단계를 체험합니다. 원문을 저장하지 않고 실제 메시지도 발송하지 않습니다. [정책·역할·한계](docs/GOVERNANCE_SPEC.md)를 함께 확인하세요.
 
+![Governance & HITL Sandbox 화면](docs/images/governance-sandbox.png)
+![합성 프리셋과 PII 마스킹 Diff 화면](docs/images/governance-sandbox-masking.png)
+
 ## 실측에서 발견한 3가지 PM 인사이트
 
 2026-12-23 UTC에 측정했습니다. 실제 응답 모델은 `gpt-4o-mini-2024-07-18` / `gpt-4o-2024-08-06`입니다. 모든 입력은 완전 합성 시나리오입니다.
