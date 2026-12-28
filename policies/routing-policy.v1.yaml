@@ -1,0 +1,36 @@
+policy_version: "1.0"
+
+roles:
+  general:
+    allowed_models:
+      - rule_based
+      - small_llm
+
+  developer:
+    allowed_models:
+      - rule_based
+      - small_llm
+      - frontier_llm
+    frontier_requires_approval: true
+
+security:
+  pii_masking: required
+  confidential_data_check: required
+  fail_closed: true
+  allow_security_bypass: false
+
+grounding:
+  validate_source_id: true
+  validate_evidence: true
+  invalid_source_action: hitl
+
+budget:
+  warning_threshold: 0.8
+  frontier_block_threshold: 1.0
+
+audit:
+  store_raw_input: false
+  store_raw_output: false
+  store_policy_version: true
+  retention_days: 90        # 예시 기준 / 실측 전 (조직 정책에 맞게 조정)
+  access_role: lead_security # 예시 기준 / 실측 전 (조직 정책에 맞게 조정)

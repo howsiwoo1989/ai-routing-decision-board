@@ -1,6 +1,7 @@
 # AI Routing Decision Board
 
 [Live Demo](https://ai-routing-decision-board.vercel.app) · [Governance Sandbox](https://ai-routing-decision-board.vercel.app/governance) · [GitHub](https://github.com/howsiwoo1989/ai-routing-decision-board) · [PRD](docs/PRD.md) · [Routing Policy](docs/ROUTING_POLICY.md) · [Decisions](docs/DECISIONS.md) · [Real Eval](docs/REAL_EVAL.md) · [Governance Spec](docs/GOVERNANCE_SPEC.md)
+[Role Policy](docs/ROLE_POLICY.md)
 
 ![AI Routing Decision Board 실측 화면](docs/images/routing-board-real.png)
 
